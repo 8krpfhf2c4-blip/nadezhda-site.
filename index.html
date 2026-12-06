@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Салон «Надежда» — Шахтинск</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fcfbf9;
+    --text: #1a1a1a;
+    --muted: #666;
+    --accent: #c97b5e;
+    --accent-hover: #a85f44;
+    --card: #ffffff;
+    --border: #eaeaea;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Manrope', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  
+  header { background: #1a1a1a; color: #fff; padding: 60px 20px 50px; text-align: center; border-bottom: 4px solid var(--accent); }
+  header h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
+  header p { font-size: 15px; color: #aaa; max-width: 300px; margin: 0 auto; }
+  .badge { display: inline-block; background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 20px; font-size: 13px; margin-bottom: 20px; color: #fff; font-weight: 600; }
+  
+  section { padding: 40px 20px; max-width: 500px; margin: 0 auto; }
+  h2 { font-size: 22px; font-weight: 800; margin-bottom: 24px; text-align: center; position: relative; }
+  h2::after { content: ''; display: block; width: 40px; height: 3px; background: var(--accent); margin: 10px auto 0; border-radius: 2px; }
+  
+  .price-grid { display: grid; gap: 12px; }
+  .price-item { background: var(--card); padding: 18px 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid var(--border); }
+  .price-item span:first-child { font-weight: 600; font-size: 15px; }
+  .price-item span:last-child { font-weight: 800; color: var(--accent); font-size: 16px; }
+
+  .master-block { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+  .master-name { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .master-desc { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .time-slots { display: flex; flex-wrap: wrap; gap: 8px; }
+  .time-btn { background: #f0f0f0; border: 2px solid transparent; padding: 10px 16px; border-radius: 10px; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; transition: all 0.2s ease; }
+  .time-btn:active { transform: scale(0.95); }
+  .time-btn.selected { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px rgba(201,123,94,0.3); }
+
+  .booking-box { background: var(--card); padding: 24px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid var(--border); display: none; margin-top: 20px; animation: slideDown 0.4s ease; }
+  .booking-box.active { display: block; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  
+  .selected-info { background: #fdf5f2; border: 1px solid #f6d4c8; padding: 12px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; text-align: center; color: #8b3d23; font-weight: 600; }
+  
+  input { width: 100%; padding: 14px 16px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 10px; font-family: inherit; font-size: 16px; background: #fafafa; transition: border 0.2s; }
+  input:focus { outline: none; border-color: var(--accent); background: #fff; }
+  
+  button.submit-btn { width: 100%; padding: 16px; background: var(--text); color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+  button.submit-btn:active { background: #000; transform: scale(0.98); }
+
+  footer { text-align: center; padding: 40px 20px; font-size: 13px; color: #999; border-top: 1px solid var(--border); margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Шахтинск</div>
+  <h1>Салон «Надежда»</h1>
+  <p>ул. Казахстанская, 120<br>Ежедневно с 9:00 до 19:00</p>
+</header>
+
+<section>
+  <h2>Услуги и цены</h2>
+  <div class="price-grid">
+    <div class="price-item"><span>Женская стрижка</span><span>3 000 ₸</span></div>
+    <div class="price-item"><span>Мужская стрижка</span><span>2 000 ₸</span></div>
+    <div class="price-item"><span>Укладка / Утюжок</span><span>2 500 ₸</span></div>
+    <div class="price-item"><span>Окрашивание (от)</span><span>8 000 ₸</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Свободное время</h2>
+  <p style="text-align:center; font-size:14px; color:#666; margin-top:-15px; margin-bottom:20px;">Выберите мастера и время</p>
+
+  <div class="master-block">
+    <div class="master-name">Елена</div>
+    <div class="master-desc">Стрижки, укладка, окрашивание</div>
+    <div class="time-slots">
+      <button class="time-btn" onclick="selectTime('Елена', '10:00', this)">10:00</button>
+      <button class="time-btn" onclick="selectTime('Елена', '12:30', this)">12:30</button>
+      <button class="time-btn" onclick="selectTime('Елена', '15:00', this)">15:00</button>
+      <button class="time-btn" onclick="selectTime('Елена', '17:30', this)">17:30</button>
+    </div>
+  </div>
+
+  <div class="master-block">
+    <div class="master-name">Анна</div>
+    <div class="master-desc">Стрижки, укладка</div>
+    <div class="time-slots">
+      <button class="time-btn" onclick="selectTime('Анна', '09:30', this)">09:30</button>
+      <button class="time-btn" onclick="selectTime('Анна', '11:00', this)">11:00</button>
+      <button class="time-btn" onclick="selectTime('Анна', '14:00', this)">14:00</button>
+      <button class="time-btn" onclick="selectTime('Анна', '16:00', this)">16:00</button>
+    </div>
+  </div>
+
+  <div class="booking-box" id="bookingForm">
+    <div class="selected-info" id="selectedInfo">Вы выбрали: ...</div>
+    <!-- СЮДА ВСТАВЬ СВОЙ КОД ИЗ FORMSPREE ВМЕСТО ССЫЛКИ НИЖЕ -->
+    <form action="https://formspree.io/f/ТВОЙ_КОД" method="POST" id="form">
+      <input type="hidden" name="Мастер" id="inputMaster">
+      <input type="hidden" name="Время" id="inputTime">
+      <input type="text" name="Имя" placeholder="Ваше имя" required>
+      <input type="tel" name="Телефон" placeholder="Номер телефона" required>
+      <button type="submit" class="submit-btn">Записаться</button>
+    </form>
+  </div>
+</section>
+
+<footer>© 2025 Салон «Надежда». Шахтинск.</footer>
+
+<script>
+  // Если хочешь отправлять мастерам на разные почты, вставь сюда ссылки из Formspree
+  const formspreeUrls = {
+    'Елена': 'https://formspree.io/f/ТВОЙ_КОД_ЕЛЕНЫ', // замени позже
+    'Анна': 'https://formspree.io/f/ТВОЙ_КОД_АННЫ'    // замени позже
+  };
+
+  function selectTime(master, time, btnElement) {
+    document.querySelectorAll('.time-btn').forEach(btn => btn.classList.remove('selected'));
+    btnElement.classList.add('selected');
+
+    document.getElementById('inputMaster').value = master;
+    document.getElementById('inputTime').value = time;
+
+    const formElement = document.getElementById('form');
+    // Если ссылка на мастера есть в списке, меняем адрес формы
+    if (formspreeUrls[master] && !formspreeUrls[master].includes('ТВОЙ_КОД')) {
+      formElement.action = formspreeUrls[master];
+    }
+
+    document.getElementById('selectedInfo').innerHTML = `Мастер: <b>${master}</b><br>Время: <b>${time}</b>`;
+
+    const form = document.getElementById('bookingForm');
+    form.classList.add('active');
+
+    setTimeout(() => {
+      form.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 100);
+  }
+</script>
+</body>
+</html>
